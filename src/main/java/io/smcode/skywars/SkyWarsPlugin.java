@@ -24,8 +24,6 @@ public class SkyWarsPlugin extends JavaPlugin {
         ConfigurationSerialization.registerClass(Game.class);
 
         saveResource("messages.yml", false);
-
-        Bukkit.getPluginManager().disablePlugin(plugin);
     }
 
     @Override

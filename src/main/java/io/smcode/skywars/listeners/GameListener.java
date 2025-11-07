@@ -1,5 +1,6 @@
 package io.smcode.skywars.listeners;
 
+import io.smcode.skywars.SkyWarsPlugin;
 import io.smcode.skywars.config.Message;
 import io.smcode.skywars.config.Messages;
 import io.smcode.skywars.events.AsyncCountDownTickEvent;
@@ -9,6 +10,7 @@ import io.smcode.skywars.events.PlayerLeaveGameEvent;
 import io.smcode.skywars.game.*;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -90,7 +92,10 @@ public class GameListener implements Listener {
                 final Set<GamePlayer> currentPlayersInTeam = game.getTeams().getOrDefault(team, new HashSet<>());
                 currentPlayersInTeam.add(player);
                 game.getTeams().put(team, currentPlayersInTeam);
-                player.getPlayer().teleport(teamSpawn);
+
+                Bukkit.getScheduler().runTask(SkyWarsPlugin.getInstance(), () -> {
+                    player.getPlayer().teleport(teamSpawn);
+                });
 
                 i++;
             }
